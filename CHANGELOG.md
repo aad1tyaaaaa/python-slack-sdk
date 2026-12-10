@@ -1,5 +1,12 @@
 # python-slack-sdk
 
+## 3.51.0
+
+### Minor Changes
+
+- 484f3c7: Adds the [`slackbot.feedback.list`](https://docs.slack.dev/reference/methods/slackbot.feedback.list) method.
+- 61254cd: Adds the [`slackbot.traces.list`](https://docs.slack.dev/reference/methods/slackbot.traces.list) method.
+
 ## 3.50.0
 
 ### Minor Changes

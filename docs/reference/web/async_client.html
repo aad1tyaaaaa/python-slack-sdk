@@ -6044,6 +6044,36 @@ el.replaceWith(d);
         )
         return await self.api_call(&#34;search.messages&#34;, http_verb=&#34;GET&#34;, params=kwargs)
 
+    async def slackbot_feedback_list(
+        self,
+        *,
+        since: int,
+        until: int,
+        limit: Optional[int] = None,
+        cursor: Optional[str] = None,
+        **kwargs,
+    ) -&gt; AsyncSlackResponse:
+        &#34;&#34;&#34;List the feedback people gave Slackbot in this org, newest first. Only the last 30 days are kept.
+
+        https://docs.slack.dev/reference/methods/slackbot.feedback.list
+
+        Args:
+            since: Start of the window in unix seconds, included. Must be within the last 30 days on the first page. Later
+              pages with a `cursor` keep the same `since`.
+            until: End of the window in unix seconds, included.
+            limit: Maximum number of feedback items to return. Must be between 1 and 200 both inclusive.
+            cursor: Set `cursor` to `next_cursor` returned by the previous call to get the next page.
+        &#34;&#34;&#34;
+        kwargs.update(
+            {
+                &#34;since&#34;: since,
+                &#34;until&#34;: until,
+                &#34;limit&#34;: limit,
+                &#34;cursor&#34;: cursor,
+            }
+        )
+        return await self.api_call(&#34;slackbot.feedback.list&#34;, params=kwargs)
+
     async def slackbot_skills_create(
         self,
         *,
@@ -6393,6 +6423,40 @@ el.replaceWith(d);
         &#34;&#34;&#34;
         kwargs.update({&#34;skill_set_id&#34;: skill_set_id, &#34;display_name&#34;: display_name, &#34;description&#34;: description})
         return await self.api_call(&#34;slackbot.skillSets.update&#34;, params=kwargs)
+
+    async def slackbot_traces_list(
+        self,
+        *,
+        since: int,
+        until: int,
+        limit: Optional[int] = None,
+        cursor: Optional[str] = None,
+        **kwargs,
+    ) -&gt; AsyncSlackResponse:
+        &#34;&#34;&#34;List Slackbot traces in this org as OTLP JSON, oldest first. Only the last 30 days are kept.
+
+        Traces are loaded once a day, so a trace can take up to a day to show up. When pulling on a schedule, leave a gap
+        of a day or more between `until` and now.
+
+        https://docs.slack.dev/reference/methods/slackbot.traces.list
+
+        Args:
+            since: Start of the window in unix seconds, included. Must be within the last 30 days on the first page. Later
+              pages with a `cursor` keep the same `since`.
+            until: End of the window in unix seconds, included.
+            limit: Maximum number of spans to return. Must be between 1 and 1,000 both inclusive. A trace&#39;s spans can be
+              split across pages; OTel tools join them by `traceId`.
+            cursor: Set `cursor` to `next_cursor` returned by the previous call to get the next page.
+        &#34;&#34;&#34;
+        kwargs.update(
+            {
+                &#34;since&#34;: since,
+                &#34;until&#34;: until,
+                &#34;limit&#34;: limit,
+                &#34;cursor&#34;: cursor,
+            }
+        )
+        return await self.api_call(&#34;slackbot.traces.list&#34;, params=kwargs)
 
     async def slackLists_access_delete(
         self,
@@ -17376,6 +17440,60 @@ and <a href="https://docs.slack.dev/reference/methods/files.info">https://docs.s
 <div class="desc"><p>Update a List.</p>
 <p><a href="https://docs.slack.dev/reference/methods/slackLists.update">https://docs.slack.dev/reference/methods/slackLists.update</a></p></div>
 </dd>
+<dt id="slack_sdk.web.async_client.AsyncWebClient.slackbot_feedback_list"><code class="name flex">
+<span>async def <span class="ident">slackbot_feedback_list</span></span>(<span>self,<br>*,<br>since: int,<br>until: int,<br>limit: int | None = None,<br>cursor: str | None = None,<br>**kwargs) ‑> <a title="slack_sdk.web.async_slack_response.AsyncSlackResponse" href="async_slack_response.html#slack_sdk.web.async_slack_response.AsyncSlackResponse">AsyncSlackResponse</a></span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">async def slackbot_feedback_list(
+    self,
+    *,
+    since: int,
+    until: int,
+    limit: Optional[int] = None,
+    cursor: Optional[str] = None,
+    **kwargs,
+) -&gt; AsyncSlackResponse:
+    &#34;&#34;&#34;List the feedback people gave Slackbot in this org, newest first. Only the last 30 days are kept.
+
+    https://docs.slack.dev/reference/methods/slackbot.feedback.list
+
+    Args:
+        since: Start of the window in unix seconds, included. Must be within the last 30 days on the first page. Later
+          pages with a `cursor` keep the same `since`.
+        until: End of the window in unix seconds, included.
+        limit: Maximum number of feedback items to return. Must be between 1 and 200 both inclusive.
+        cursor: Set `cursor` to `next_cursor` returned by the previous call to get the next page.
+    &#34;&#34;&#34;
+    kwargs.update(
+        {
+            &#34;since&#34;: since,
+            &#34;until&#34;: until,
+            &#34;limit&#34;: limit,
+            &#34;cursor&#34;: cursor,
+        }
+    )
+    return await self.api_call(&#34;slackbot.feedback.list&#34;, params=kwargs)</code></pre>
+</details>
+<div class="desc"><p>List the feedback people gave Slackbot in this org, newest first. Only the last 30 days are kept.</p>
+<p><a href="https://docs.slack.dev/reference/methods/slackbot.feedback.list">https://docs.slack.dev/reference/methods/slackbot.feedback.list</a></p>
+<dl>
+<dt>Args</dt>
+<dt>-----=</dt>
+<dt><strong><code>since</code></strong></dt>
+<dd>Start of the window in unix seconds, included. Must be within the last 30 days on the first page. Later
+pages with a <code>cursor</code> keep the same <code>since</code>.</dd>
+<dt><strong><code>until</code></strong></dt>
+<dd>End of the window in unix seconds, included.</dd>
+<dt><strong><code>limit</code></strong></dt>
+<dd>Maximum number of feedback items to return. Must be between 1 and 200 both inclusive.</dd>
+<dt><strong><code>cursor</code></strong></dt>
+<dd>Set <code>cursor</code> to <code>next_cursor</code> returned by the previous call to get the next page.</dd>
+</dl></div>
+</dd>
 <dt id="slack_sdk.web.async_client.AsyncWebClient.slackbot_skillSets_create"><code class="name flex">
 <span>async def <span class="ident">slackbot_skillSets_create</span></span>(<span>self, *, display_name: str, description: str | None = None, **kwargs) ‑> <a title="slack_sdk.web.async_slack_response.AsyncSlackResponse" href="async_slack_response.html#slack_sdk.web.async_slack_response.AsyncSlackResponse">AsyncSlackResponse</a></span>
 </code></dt>
@@ -18048,6 +18166,67 @@ returned by a previous request's <code>response_metadata</code>. Must be used wi
 <dd>Max 200 characters. May contain <code>{skill}</code>. Send an empty string to clear.</dd>
 <dt><strong><code>mcp_servers</code></strong></dt>
 <dd>Apps the skill needs. Replaces the whole list; send <code>[]</code> to clear.</dd>
+</dl></div>
+</dd>
+<dt id="slack_sdk.web.async_client.AsyncWebClient.slackbot_traces_list"><code class="name flex">
+<span>async def <span class="ident">slackbot_traces_list</span></span>(<span>self,<br>*,<br>since: int,<br>until: int,<br>limit: int | None = None,<br>cursor: str | None = None,<br>**kwargs) ‑> <a title="slack_sdk.web.async_slack_response.AsyncSlackResponse" href="async_slack_response.html#slack_sdk.web.async_slack_response.AsyncSlackResponse">AsyncSlackResponse</a></span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">async def slackbot_traces_list(
+    self,
+    *,
+    since: int,
+    until: int,
+    limit: Optional[int] = None,
+    cursor: Optional[str] = None,
+    **kwargs,
+) -&gt; AsyncSlackResponse:
+    &#34;&#34;&#34;List Slackbot traces in this org as OTLP JSON, oldest first. Only the last 30 days are kept.
+
+    Traces are loaded once a day, so a trace can take up to a day to show up. When pulling on a schedule, leave a gap
+    of a day or more between `until` and now.
+
+    https://docs.slack.dev/reference/methods/slackbot.traces.list
+
+    Args:
+        since: Start of the window in unix seconds, included. Must be within the last 30 days on the first page. Later
+          pages with a `cursor` keep the same `since`.
+        until: End of the window in unix seconds, included.
+        limit: Maximum number of spans to return. Must be between 1 and 1,000 both inclusive. A trace&#39;s spans can be
+          split across pages; OTel tools join them by `traceId`.
+        cursor: Set `cursor` to `next_cursor` returned by the previous call to get the next page.
+    &#34;&#34;&#34;
+    kwargs.update(
+        {
+            &#34;since&#34;: since,
+            &#34;until&#34;: until,
+            &#34;limit&#34;: limit,
+            &#34;cursor&#34;: cursor,
+        }
+    )
+    return await self.api_call(&#34;slackbot.traces.list&#34;, params=kwargs)</code></pre>
+</details>
+<div class="desc"><p>List Slackbot traces in this org as OTLP JSON, oldest first. Only the last 30 days are kept.</p>
+<p>Traces are loaded once a day, so a trace can take up to a day to show up. When pulling on a schedule, leave a gap
+of a day or more between <code>until</code> and now.</p>
+<p><a href="https://docs.slack.dev/reference/methods/slackbot.traces.list">https://docs.slack.dev/reference/methods/slackbot.traces.list</a></p>
+<dl>
+<dt>Args</dt>
+<dt>-----=</dt>
+<dt><strong><code>since</code></strong></dt>
+<dd>Start of the window in unix seconds, included. Must be within the last 30 days on the first page. Later
+pages with a <code>cursor</code> keep the same <code>since</code>.</dd>
+<dt><strong><code>until</code></strong></dt>
+<dd>End of the window in unix seconds, included.</dd>
+<dt><strong><code>limit</code></strong></dt>
+<dd>Maximum number of spans to return. Must be between 1 and 1,000 both inclusive. A trace's spans can be
+split across pages; OTel tools join them by <code>traceId</code>.</dd>
+<dt><strong><code>cursor</code></strong></dt>
+<dd>Set <code>cursor</code> to <code>next_cursor</code> returned by the previous call to get the next page.</dd>
 </dl></div>
 </dd>
 <dt id="slack_sdk.web.async_client.AsyncWebClient.stars_add"><code class="name flex">
@@ -19913,6 +20092,7 @@ to learn more about updating views and avoiding race conditions with the hash ar
 <li><code><a title="slack_sdk.web.async_client.AsyncWebClient.slackLists_items_list" href="#slack_sdk.web.async_client.AsyncWebClient.slackLists_items_list">slackLists_items_list</a></code></li>
 <li><code><a title="slack_sdk.web.async_client.AsyncWebClient.slackLists_items_update" href="#slack_sdk.web.async_client.AsyncWebClient.slackLists_items_update">slackLists_items_update</a></code></li>
 <li><code><a title="slack_sdk.web.async_client.AsyncWebClient.slackLists_update" href="#slack_sdk.web.async_client.AsyncWebClient.slackLists_update">slackLists_update</a></code></li>
+<li><code><a title="slack_sdk.web.async_client.AsyncWebClient.slackbot_feedback_list" href="#slack_sdk.web.async_client.AsyncWebClient.slackbot_feedback_list">slackbot_feedback_list</a></code></li>
 <li><code><a title="slack_sdk.web.async_client.AsyncWebClient.slackbot_skillSets_create" href="#slack_sdk.web.async_client.AsyncWebClient.slackbot_skillSets_create">slackbot_skillSets_create</a></code></li>
 <li><code><a title="slack_sdk.web.async_client.AsyncWebClient.slackbot_skillSets_delete" href="#slack_sdk.web.async_client.AsyncWebClient.slackbot_skillSets_delete">slackbot_skillSets_delete</a></code></li>
 <li><code><a title="slack_sdk.web.async_client.AsyncWebClient.slackbot_skillSets_info" href="#slack_sdk.web.async_client.AsyncWebClient.slackbot_skillSets_info">slackbot_skillSets_info</a></code></li>
@@ -19929,6 +20109,7 @@ to learn more about updating views and avoiding race conditions with the hash ar
 <li><code><a title="slack_sdk.web.async_client.AsyncWebClient.slackbot_skills_library_remove" href="#slack_sdk.web.async_client.AsyncWebClient.slackbot_skills_library_remove">slackbot_skills_library_remove</a></code></li>
 <li><code><a title="slack_sdk.web.async_client.AsyncWebClient.slackbot_skills_list" href="#slack_sdk.web.async_client.AsyncWebClient.slackbot_skills_list">slackbot_skills_list</a></code></li>
 <li><code><a title="slack_sdk.web.async_client.AsyncWebClient.slackbot_skills_update" href="#slack_sdk.web.async_client.AsyncWebClient.slackbot_skills_update">slackbot_skills_update</a></code></li>
+<li><code><a title="slack_sdk.web.async_client.AsyncWebClient.slackbot_traces_list" href="#slack_sdk.web.async_client.AsyncWebClient.slackbot_traces_list">slackbot_traces_list</a></code></li>
 <li><code><a title="slack_sdk.web.async_client.AsyncWebClient.stars_add" href="#slack_sdk.web.async_client.AsyncWebClient.stars_add">stars_add</a></code></li>
 <li><code><a title="slack_sdk.web.async_client.AsyncWebClient.stars_list" href="#slack_sdk.web.async_client.AsyncWebClient.stars_list">stars_list</a></code></li>
 <li><code><a title="slack_sdk.web.async_client.AsyncWebClient.stars_remove" href="#slack_sdk.web.async_client.AsyncWebClient.stars_remove">stars_remove</a></code></li>
